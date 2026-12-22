@@ -1,8 +1,11 @@
-amends "package://github.com/jdx/hk/releases/download/v2.17.0/hk@2.17.0#/Config.pkl"
+amends "hk:/Config.pkl"
 
-import "package://github.com/jdx/hk/releases/download/v2.17.0/hk@2.17.0#/Builtins.pkl"
+import "hk:/Builtins.pkl"
 
-min_hk_version = "2.17.0"
+min_hk_version = "2.18.0"
+
+// mise verifies its lockfile and sidecar locks by digest, so formatting them breaks `mise install --locked`
+exclude = List(".config/mise.lock", ".config/mise/locks")
 
 local fast_linters = new Mapping<String, Step> {
   ["gomodtidy"] = Builtins.gomod_tidy
