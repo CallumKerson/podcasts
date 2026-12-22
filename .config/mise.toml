@@ -1,5 +1,5 @@
 [tools]
-"github:golangci/golangci-lint" = "2.15.0"
+"github:golangci/golangci-lint" = "2.16.0"
 go = "1.27.5"
 hk = "latest"
 typos = "latest"
