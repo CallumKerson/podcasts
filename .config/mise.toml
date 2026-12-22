@@ -20,6 +20,18 @@ run = "hk check --from-ref origin/main --to-ref HEAD --no-fail-fast"
 [tasks.check-all]
 run = "hk check --all --no-fail-fast"
 
+[tasks.check-auto]
+description = "Checks all files on main or when tool config changes, otherwise only changed files"
+# A linter update or config change can fail files the branch didn't touch
+run = '''
+if [ "$(git branch --show-current)" != "main" ] &&
+  git diff --quiet origin/main HEAD -- .config .golangci.toml .oxfmtrc.json .rumdl.toml go.mod; then
+  mise run check-pr
+else
+  mise run check-all
+fi
+'''
+
 [tasks.fix]
 run = "hk fix --no-fail-fast"
 
@@ -35,4 +47,4 @@ depends = ["*:test"]
 
 [tasks.ci]
 description = "Runs all CI checks - lint and test"
-depends = ["check-pr", "golang:mod-tidy-check", "golang:test-ctrf"]
+depends = ["check-auto", "golang:mod-tidy-check", "golang:test-ctrf"]
